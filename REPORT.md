@@ -91,3 +91,24 @@ In Excel:
 1. Open `rfi_log.csv`.
 2. In M1 type `days`. In M2 type `=IF(I2="","",I2-B2)` and fill it down to row 251. If you see dates, format column M as Number.
 3. In an empty cell: `=AVERAGEIFS(M:M,C:C,"Structural",J:J,"Closed")` → **5.17**
+
+## Step 5: My question: what goes on the OAC past-due list?
+
+**Question:** Which open RFIs are past due, oldest first, and who owes the answer? I want a list I can hand out at the weekly OAC (Owner-Architect-Contractor) meeting. RFI aging is the item the design team is held to in that meeting, and a late answer shows up later as field delays and change orders.
+
+**Output:** [`outputs/OAC_past_due_RFIs.xlsx`](outputs/OAC_past_due_RFIs.xlsx), made by `oac_past_due_list.py`. It has three sheets: *Past due* (oldest first; rows more than 90 days late are shaded), *Summary* (by who owes the answer), and *Open - not yet due*. Each sheet prints landscape on one page width.
+
+| Ball in court | Past-due RFIs | Oldest (days past due) | Average days past due |
+|---|---|---|---|
+| MEP Engineer | 12 | 211 | 118.6 |
+| Architect | 1 | 1 | 1.0 |
+
+**Findings**
+
+- **13 of the 17 open RFIs are past due, and 12 of those 13 are the MEP engineer's.** Nine have been late for more than 90 days. The oldest is RFI-079, *Light fixture type missing in Room 213*, which is 211 days past due.
+- **Several late RFIs ask the same kind of question:** *RTU curb dimension mismatch* (RTU-2 and RTU-12), *Receptacle heights in Exam* rooms (3 RFIs), and *Condensate drain routing* (Level 2, and Level 4 in the not-yet-due list). One coordinated MEP response, or a short design meeting, could close a group of them at once.
+- **Every past-due RFI shows 0 days of schedule impact, but 8 have a cost impact of Yes or TBD.** An RFI 100+ days late with "0 days" of impact is worth asking about: either the work was resequenced around it, or the impact has not been logged yet.
+- **All 4 open RFIs that are not yet late are also MEP**, including two sprinkler questions on Level 4. The MEP backlog is still growing.
+- Judgment call: RFI-245 is due on the export date itself (2026-10-30), so it is counted as *not yet due*.
+
+**How to check it in Excel:** Open `rfi_log.csv` and filter `status` = Open (17 rows). In M2 type `=DATE(2026,10,30)-H2` and fill down. Count the rows where M is greater than 0: there should be **13**. Sort M from largest to smallest: the top row should be RFI-079 at **211**.
